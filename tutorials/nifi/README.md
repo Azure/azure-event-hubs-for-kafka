@@ -23,9 +23,9 @@ An Event Hubs namespace is required to send or receive from any Event Hubs servi
 
 ### FQDN
 
-For these samples, you will need the connection string from the portal as well as the FQDN that points to your Event Hub namespace. **The FQDN can be found within your connection string as follows**:
+Copy the host name from the namespace **Overview** page in the Azure portal. Use that host with port 9093 for Kafka. Copy the full namespace connection string from **Shared access policies**.
 
-`Endpoint=sb://`**`mynamespace.servicebus.windows.net`**`/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX`
+You can also read the host name from the `Endpoint` field of the returned connection string. Use the host only, without the scheme, port, or trailing slash.
 
 If your Event Hubs namespace is deployed on a non-Public cloud, your domain name may differ (e.g. \*.servicebus.chinacloudapi.cn, \*.servicebus.usgovcloudapi.net, or \*.servicebus.cloudapi.de).
 
@@ -43,7 +43,7 @@ Update the configuration properties of the processor using below information:
 
 *The screen shots used are of the NiFi Kafka PublishKafka_2_0 1.8.0.3.3.1.0-10 processor*
 
-* Set `Kafka brokers` to the Event Hub FQDN, followed by port 9093 (e.g `mynamespace.servicebus.windows.net:9093`)
+* Set `Kafka brokers` to the Event Hub FQDN, followed by port 9093 (e.g `<NAMESPACE-HOST>:9093`)
 
 * Set `Security protocol` to `SASL_SSL`
 
@@ -94,7 +94,7 @@ Update the configuration properties of the processor using below information:
 
 * Using the `+` symbol to add custom properties, add in the following additional custom properties with the values as follows:
 
-    * Set `sasl.jaas.config` to `org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="Endpoint=sb://mynamespace.servicebus.windows.net/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX";`
+    * Set `sasl.jaas.config` to `org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="<NAMESPACE-CONNECTION-STRING>";`
 
     * Set `sasl.mechanism` to `PLAIN`
 

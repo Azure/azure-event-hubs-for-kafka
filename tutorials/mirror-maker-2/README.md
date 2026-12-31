@@ -66,10 +66,10 @@ Apache Kafka distribution comes with `connect-mirror-maker.sh` script that is bu
 
 1. Specify connection information for destination, which is the Event Hubs namespace that you created. 
    ```config
-    destination.bootstrap.servers = <your-enventhubs-namespace>.servicebus.windows.net:9093
+    destination.bootstrap.servers = <NAMESPACE-HOST>:9093
     destination.security.protocol=SASL_SSL
     destination.sasl.mechanism=PLAIN
-    destination.sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username='$ConnectionString' password='<Your Event Hubs namespace connection string.';
+    destination.sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username='$ConnectionString' password='<NAMESPACE-CONNECTION-STRING>';
    ```
 
 1. Enable replication flow from source Kafka cluster to destination Event Hubs namespace. 
@@ -78,7 +78,9 @@ Apache Kafka distribution comes with `connect-mirror-maker.sh` script that is bu
     source->destination.topics = .*
    ```
 
-1. Update the replication factor of the remote topics and internal topics that Mirror Maker creates at the destination. 
+    For the destination broker, copy the Event Hubs namespace host name from **Overview** in the Azure portal and append `:9093`. Copy the full namespace connection string from **Shared access policies**.
+
+1. Update the replication factor of the remote topics and internal topics that Mirror Maker creates at the destination.
    ```config
     replication.factor=3
     

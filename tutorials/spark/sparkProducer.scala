@@ -7,8 +7,8 @@ import org.apache.kafka.common.security.plain.PlainLoginModule
 
 //Update values as needed
 val TOPIC = "spark-test"
-val BOOTSTRAP_SERVERS = "mynamespace.servicebus.windows.net:9093"
-val EH_SASL = "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"$ConnectionString\" password=\"Endpoint=sb://mynamespace.servicebus.windows.net/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX\";"
+val BOOTSTRAP_SERVERS = "<NAMESPACE-HOST>:9093"
+val EH_SASL = "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"$ConnectionString\" password=\"<NAMESPACE-CONNECTION-STRING>\";"
 
 //Define dataframe
 df = /**Dataframe**/

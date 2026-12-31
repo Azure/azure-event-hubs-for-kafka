@@ -6,7 +6,7 @@ const appId = '<app-id>'; // also known as client id
 const appPassword = '<app-password>'; // also known as client secret
 const tenantId = '<tenant-id>';
 const audience = 'https://<your-namespace>.servicebus.windows.net';
-const namespace = '<your-namespace>.servicebus.windows.net:9093';
+const broker = '<NAMESPACE-HOST>:9093';
 
 // no more changes below this line
 const authorityHostUrl = 'https://login.microsoftonline.com';
@@ -44,7 +44,7 @@ new Promise((resolve, reject) => {
   // create a new kafka object
   const kafka = new Kafka({
     clientId: 'my-app',
-    brokers: [namespace],
+    brokers: [broker],
     logLevel: logLevel.NOTHING,
     ssl: true,
     sasl: {
