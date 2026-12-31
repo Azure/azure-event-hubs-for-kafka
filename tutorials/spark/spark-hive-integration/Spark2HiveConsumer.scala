@@ -31,8 +31,8 @@ val spark = SparkSession.builder().config(conf).enableHiveSupport().getOrCreate(
 import spark.implicits._
 val hive = com.hortonworks.spark.sql.hive.llap.HiveWarehouseBuilder.session(spark).build()
 val TOPIC = "spark-test"
-val BOOTSTRAP_SERVERS = "mynamespace.servicebus.windows.net:9093"
-val EH_SASL = "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"$ConnectionString\" password=\"Endpoint=sb://mynamespace.servicebus.windows.net/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX\";"
+val BOOTSTRAP_SERVERS = "<NAMESPACE-HOST>:9093"
+val EH_SASL = "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"$ConnectionString\" password=\"<NAMESPACE-CONNECTION-STRING>\";"
 //not used in spark 2.4.2 with kafka because system will auto-generate group id
 //val GROUP_ID = "mygroupid"
 val STREAM_TO_STREAM = "com.hortonworks.spark.sql.hive.llap.streaming.HiveStreamingDataSource"

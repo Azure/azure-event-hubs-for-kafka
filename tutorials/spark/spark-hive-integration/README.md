@@ -23,9 +23,9 @@ This tutorial was tested with the following versions -
 
 ### FQDN
 
-For these samples, you will need the connection string from the portal as well as the FQDN that points to your Event Hub namespace. **The FQDN can be found within your connection string as follows**:
+Copy the host name from the namespace **Overview** page in the Azure portal. Use that host with port 9093 for Kafka. Copy the full namespace connection string from **Shared access policies**.
 
-`Endpoint=sb://`**`mynamespace.servicebus.windows.net`**`/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX`
+You can also read the host name from the `Endpoint` field of the returned connection string. Use the host only, without the scheme, port, or trailing slash.
 
 If your Event Hubs namespace is deployed on a non-Public cloud, your domain name may differ (e.g. \*.servicebus.chinacloudapi.cn, \*.servicebus.usgovcloudapi.net, or \*.servicebus.cloudapi.de).
 

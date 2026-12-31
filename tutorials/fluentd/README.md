@@ -24,6 +24,8 @@ Many FluentD users employ the `out_kafka` plugin to move data to an Apache Kafka
 
 ## FluentD configuration sample
 
+For the Kafka broker, use the host name from the namespace **Overview** page in the Azure portal, followed by `:9093`. Copy the full namespace connection string from **Shared access policies**.
+
 Add the following sample to your `td-agent.conf` file (default location is `/etc/td-agent/td-agent.conf`).  If you already have a `td-agent` service running, you will have to restart it with `sudo systemctl restart td-agent.service` in order for Kafka streaming to begin.
 
 ```yaml
@@ -32,7 +34,7 @@ Add the following sample to your `td-agent.conf` file (default location is `/etc
   @type kafka_buffered
 
   # list of seed brokers
-  brokers mynamespace.servicebus.windows.net:9093
+  brokers <NAMESPACE-HOST>:9093
 
   # buffer settings
   buffer_type file
@@ -53,7 +55,7 @@ Add the following sample to your `td-agent.conf` file (default location is `/etc
   ssl_ca_certs_from_system true
 
   username $ConnectionString
-  password "Endpoint=sb://mynamespace.servicebus.windows.net/;SharedAccessKeyName={SHARED.ACCESS.KEY.NAME};SharedAccessKey={SHARED.ACCESS.KEY}"
+  password "<NAMESPACE-CONNECTION-STRING>"
 </match>
 ```
 

@@ -8,8 +8,8 @@ import org.apache.spark.sql.types.{StructType,StructField,StringType,IntegerType
 
 //Update values as needed
 val TOPIC = "spark-test"
-val BOOTSTRAP_SERVERS = "mynamespace.servicebus.windows.net:9093"
-val EH_SASL = "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"$ConnectionString\" password=\"Endpoint=sb://mynamespace.servicebus.windows.net/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX\";"
+val BOOTSTRAP_SERVERS = "<NAMESPACE-HOST>:9093"
+val EH_SASL = "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"$ConnectionString\" password=\"<NAMESPACE-CONNECTION-STRING>\";"
 val CHECKPOINT_PATH = "./checkpoint"
 
 // Sample data can be pulled with the following command

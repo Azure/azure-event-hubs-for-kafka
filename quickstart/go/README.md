@@ -27,9 +27,9 @@ Additionally, topics in Kafka map to Event Hub instances, so create an Event Hub
 
 ### FQDN
 
-For these samples, you will need the connection string from the portal as well as the FQDN that points to your Event Hub namespace. **The FQDN can be found within your connection string as follows**:
+Copy the host name from the namespace **Overview** page in the Azure portal. Use that host with port 9093 for Kafka. Copy the full namespace connection string from **Shared access policies**.
 
-`Endpoint=sb://`**`mynamespace.servicebus.windows.net`**`/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX`
+You can also read the host name from the `Endpoint` field of the returned connection string. Use the host only, without the scheme, port, or trailing slash.
 
 If your Event Hubs namespace is deployed on a non-Public cloud, your domain name may differ (e.g. \*.servicebus.chinacloudapi.cn, \*.servicebus.usgovcloudapi.net, or \*.servicebus.cloudapi.de).
 
@@ -47,8 +47,8 @@ cd azure-event-hubs-for-kafka/quickstart/go
 Define two environmental variables that specify the fully qualified domain name and port of the Kafka head of your Event Hub and its connection string.
 
 ```bash
-$ export KAFKA_EVENTHUB_ENDPOINT="mynamespace.servicebus.windows.net:9093" # REPLACE
-$ export KAFKA_EVENTHUB_CONNECTION_STRING="Endpoint=sb://mynamespace.servicebus.windows.net/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX" # REPLACE
+$ export KAFKA_EVENTHUB_ENDPOINT="<NAMESPACE-HOST>:9093" # REPLACE
+$ export KAFKA_EVENTHUB_CONNECTION_STRING="<NAMESPACE-CONNECTION-STRING>" # REPLACE
 ```
 
 You may want to run `go get -u github.com/confluentinc/confluent-kafka-go/kafka`.  This command downloads and builds the go library from Github then executes a `go install` to move the package to your `$GOPATH` directory.

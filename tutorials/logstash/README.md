@@ -22,9 +22,9 @@ An Event Hubs namespace is required to send or receive from any Event Hubs servi
 
 ### FQDN
 
-For this tutorial, you will need the connection string from the portal as well as the FQDN that points to your Event Hub namespace. **The FQDN can be found within your connection string as follows**:
+Copy the host name from the namespace **Overview** page in the Azure portal. Use that host with port 9093 for Kafka. Copy the full namespace connection string from **Shared access policies**.
 
-`Endpoint=sb://`**`mynamespace.servicebus.windows.net`**`/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX`
+You can also read the host name from the `Endpoint` field of the returned connection string. Use the host only, without the scheme, port, or trailing slash.
 
 If your Event Hubs namespace is deployed on a non-Public cloud, your domain name may differ (e.g. \*.servicebus.chinacloudapi.cn, \*.servicebus.usgovcloudapi.net, or \*.servicebus.cloudapi.de).
 
@@ -51,7 +51,7 @@ Update the `bootstrap_servers` value in `logstashProducer.config` to direct the 
 kafka {
     codec => json
     topic_id => "mytopic"
-    bootstrap_servers => "mynamespace.servicebus.windows.net:9093"
+    bootstrap_servers => "<NAMESPACE-HOST>:9093"
     security_protocol => "SASL_SSL"
     sasl_mechanism => "PLAIN"
     jaas_path => "<path_to_jaas_file>"
@@ -64,7 +64,7 @@ Update the `password` value in `jaas.conf` to use the correct authentication.
 KafkaClient {
     org.apache.kafka.common.security.plain.PlainLoginModule required
 	username="$ConnectionString" 
-	password="Endpoint=sb://mynamespace.servicebus.windows.net/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX";
+	password="<NAMESPACE-CONNECTION-STRING>";
 };
 ```
 
@@ -97,7 +97,7 @@ def create_producer
         props.put(kafka::VALUE_SERIALIZER_CLASS_CONFIG, value_serializer)
 
         props.put("security.protocol", security_protocol) unless security_protocol.nil?
-        props.put("sasl.jaas.config", 'org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="Endpoint=sb://mynamespace.servicebus.windows.net/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX";')
+        props.put("sasl.jaas.config", 'org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="<NAMESPACE-CONNECTION-STRING>";')
 
         if security_protocol == "SSL"
             set_trustore_keystore_config(props)
@@ -142,7 +142,7 @@ Update the `bootstrap_servers` value in `logstashConsumer.config` to direct the 
 kafka {
     codec => json
     topics => ["mytopic"]
-    bootstrap_servers => "mynamespace.servicebus.windows.net:9093"
+    bootstrap_servers => "<NAMESPACE-HOST>:9093"
     security_protocol => "SASL_SSL"
     sasl_mechanism => "PLAIN"
     auto_offset_reset => "earliest"
@@ -156,7 +156,7 @@ Update the `password` value in `jaas.conf` to use the correct authentication.
 KafkaClient {
     org.apache.kafka.common.security.plain.PlainLoginModule required
 	username="$ConnectionString" 
-	password="Endpoint=sb://mynamespace.servicebus.windows.net/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX";
+	password="<NAMESPACE-CONNECTION-STRING>";
 };
 ```
 
@@ -198,7 +198,7 @@ def create_consumer(client_id)
         props.put(kafka::VALUE_DESERIALIZER_CLASS_CONFIG, value_deserializer_class)
 
         props.put("security.protocol", security_protocol) unless security_protocol.nil?
-        props.put("sasl.jaas.config", 'org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="Endpoint=sb://mynamespace.servicebus.windows.net/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX";')
+        props.put("sasl.jaas.config", 'org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="<NAMESPACE-CONNECTION-STRING>";')
 
         if security_protocol == "SSL"
             set_trustore_keystore_config(props)

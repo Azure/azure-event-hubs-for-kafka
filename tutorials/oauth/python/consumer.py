@@ -26,7 +26,7 @@ def oauth_cb(cred, namespace_fqdn, config):
     # confluent_kafka requires an oauth callback function to return (str, float) with the values of (<access token>, <expiration date in seconds from epoch>)
 
     # cred: an Azure identity library credential object. Ex: an instance of DefaultAzureCredential, ManagedIdentityCredential, etc
-    # namespace_fqdn: the FQDN for the target Event Hubs namespace. Ex: 'mynamespace.servicebus.windows.net'
+    # namespace_fqdn: the FQDN for the target Event Hubs namespace. Legacy example: 'mynamespace.servicebus.windows.net'
     # config: confluent_kafka passes the value of 'sasl.oauthbearer.config' as the config param
 
     access_token = cred.get_token('https://%s/.default' % namespace_fqdn)

@@ -22,9 +22,9 @@ An Event Hubs namespace is required to send or receive from any Event Hubs servi
 
 ### FQDN
 
-For these samples, you will need the connection string from the portal as well as the FQDN that points to your Event Hub namespace. **The FQDN can be found within your connection string as follows**:
+Copy the host name from the namespace **Overview** page in the Azure portal. Use that host with port 9093 for Kafka. Copy the full namespace connection string from **Shared access policies**.
 
-`Endpoint=sb://`**`mynamespace.servicebus.windows.net`**`/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX`
+You can also read the host name from the `Endpoint` field of the returned connection string. Use the host only, without the scheme, port, or trailing slash.
 
 If your Event Hubs namespace is deployed on a non-Public cloud, your domain name may differ (e.g. \*.servicebus.chinacloudapi.cn, \*.servicebus.usgovcloudapi.net, or \*.servicebus.cloudapi.de).
 
@@ -48,13 +48,13 @@ Using the provided Flink producer example, send messages to the Event Hubs servi
 Update the `bootstrap.servers` and `sasl.jaas.config` values in `producer/src/main/resources/producer.config` to direct the producer to the Event Hubs Kafka endpoint with the correct authentication.
 
 ```
-bootstrap.servers=mynamespace.servicebus.windows.net:9093
+bootstrap.servers=<NAMESPACE-HOST>:9093
 client.id=FlinkExampleProducer
 sasl.mechanism=PLAIN
 security.protocol=SASL_SSL
 sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required \
    username="$ConnectionString" \
-   password="{YOUR.EVENTHUBS.CONNECTION.STRING}";
+   password="<NAMESPACE-CONNECTION-STRING>";
 ```
 
 ### Run producer from the command line
@@ -79,13 +79,13 @@ Using the provided consumer example, receive messages from the Kafka-enabled Eve
 Update the `bootstrap.servers` and `sasl.jaas.config` values in `consumer/src/main/resources/consumer.config` to direct the consumer to the Event Hubs Kafka endpoint with the correct authentication.
 
 ```config
-bootstrap.servers=mynamespace.servicebus.windows.net:9093
+bootstrap.servers=<NAMESPACE-HOST>:9093
 group.id=FlinkExampleConsumer
 sasl.mechanism=PLAIN
 security.protocol=SASL_SSL
 sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required \
    username="$ConnectionString" \
-   password="{YOUR.EVENTHUBS.CONNECTION.STRING}";
+   password="<NAMESPACE-CONNECTION-STRING>";
 ```
 
 ### Run consumer from the command line

@@ -23,31 +23,33 @@ To complete this walkthough, make sure you have the following prerequisites:
 More information on Kafka Connect concepts is available [here](https://docs.confluent.io/current/connect/concepts.html).
 
 ## Configuring Kafka Connect for Event Hubs
+
+For the Kafka broker, use the host name from the namespace **Overview** page in the Azure portal, followed by `:9093`. Copy the full namespace connection string from **Shared access policies**.
 **Warning: Kafka Connect internal topics must be compacted topics. Do not use standard retention day topics.  Your messages will be deleted and *irrecoverable* after configured retention time has passed.**
 
 You should either allow Kafka Connect to create topics on its own using configured partitions counts (preferable); or you should use the following `kafka-topics` commands to create topics yourself.  The `kafka-topics` executables can be downloaded from Apache ([here](https://kafka.apache.org/downloads))
 ```bash
 # configs
-kafka-topics --bootstrap-server {NAMESPACE.NAME}.servicebus.windows.net:9093 --command-config path/to/config --create --topic CONFIGS-TOPIC-NAME --config cleanup.policy=compact --partitions 1 --replication-factor 1
+kafka-topics --bootstrap-server "<NAMESPACE-HOST>:9093" --command-config path/to/config --create --topic CONFIGS-TOPIC-NAME --config cleanup.policy=compact --partitions 1 --replication-factor 1
 
 # offsets
-kafka-topics --bootstrap-server {NAMESPACE.NAME}.servicebus.windows.net:9093 --command-config path/to/config --create --topic OFFSETS-TOPIC-NAME --config cleanup.policy=compact --partitions 25 --replication-factor 1
+kafka-topics --bootstrap-server "<NAMESPACE-HOST>:9093" --command-config path/to/config --create --topic OFFSETS-TOPIC-NAME --config cleanup.policy=compact --partitions 25 --replication-factor 1
 
 # status
-kafka-topics --bootstrap-server {NAMESPACE.NAME}.servicebus.windows.net:9093 --command-config path/to/config --create --topic STATUS-TOPIC-NAME --config cleanup.policy=compact --partitions 5 --replication-factor 1
+kafka-topics --bootstrap-server "<NAMESPACE-HOST>:9093" --command-config path/to/config --create --topic STATUS-TOPIC-NAME --config cleanup.policy=compact --partitions 5 --replication-factor 1
 ```
 The command configuration file is simply an AdminClient configuration as follows:
 ```properties
-bootstrap.servers={NAMESPACE.NAME}.servicebus.windows.net:9093
+bootstrap.servers=<NAMESPACE-HOST>:9093
 security.protocol=SASL_SSL
 sasl.mechanism=PLAIN
-sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="Endpoint=sb://{NAMESPACE.NAME}.servicebus.windows.net/;SharedAccessKeyName={XXXXXX};SharedAccessKey={XXXXXX}";
+sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="<NAMESPACE-CONNECTION-STRING>";
 ```
 
 Minimal reconfiguration is necessary when redirecting Kafka Connect throughput from Kafka to Event Hubs.  The following `connect-distributed.properties` sample illustrates how to configure Connect to authenticate and communicate with the Kafka endpoint on Event Hubs:
 
 ```properties
-bootstrap.servers={NAMESPACE.NAME}.servicebus.windows.net:9093
+bootstrap.servers=<NAMESPACE-HOST>:9093
 group.id=connect-cluster-group
 
 # connect internal topic names, automatically created by Kafka Connect with AdminClient API if not exists
@@ -76,15 +78,15 @@ internal.value.converter.schemas.enable=false
 # required EH Kafka security settings
 security.protocol=SASL_SSL
 sasl.mechanism=PLAIN
-sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="Endpoint=sb://{NAMESPACE.NAME}.servicebus.windows.net/;SharedAccessKeyName={XXXXXX};SharedAccessKey={XXXXXX}";
+sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="<NAMESPACE-CONNECTION-STRING>";
 
 producer.security.protocol=SASL_SSL
 producer.sasl.mechanism=PLAIN
-producer.sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="Endpoint=sb://{NAMESPACE.NAME}.servicebus.windows.net/;SharedAccessKeyName={XXXXXX};SharedAccessKey={XXXXXX}";
+producer.sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="<NAMESPACE-CONNECTION-STRING>";
 
 consumer.security.protocol=SASL_SSL
 consumer.sasl.mechanism=PLAIN
-consumer.sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="Endpoint=sb://{NAMESPACE.NAME}.servicebus.windows.net/;SharedAccessKeyName={XXXXXX};SharedAccessKey={XXXXXX}";
+consumer.sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="<NAMESPACE-CONNECTION-STRING>";
 
 plugin.path={KAFKA.DIRECTORY}/libs # path to the libs directory within the Kafka release
 ```
@@ -93,7 +95,7 @@ plugin.path={KAFKA.DIRECTORY}/libs # path to the libs directory within the Kafka
 
 In this step, a Kafka Connect worker will be started locally in distributed mode, using Event Hubs to maintain cluster state.
 
-1. Save the above `connect-distributed.properties` file locally.  Be sure to replace all values in braces.
+1. Save the above `connect-distributed.properties` file locally.  Replace the placeholders in angle brackets and braces.
 
 2. Navigate to the location of the Kafka release on your machine.
 

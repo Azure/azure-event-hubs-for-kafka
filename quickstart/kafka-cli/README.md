@@ -67,7 +67,7 @@ You will get a JSON output similar to below:
 
 The authroization rule name is the value of the `name` attribute (without the quotes), which in this case is `RootManageSharedAccessKey`
 
-And, then make use of the rule name to extract the connection string
+Use the rule name to retrieve the connection string. Copy your own `primaryConnectionString` value verbatim. The sample response below is from a namespace using legacy DNS.
 
     az eventhubs namespace authorization-rule keys list --resource-group $AZURE_RESOURCE_GROUP --namespace-name $EVENT_HUBS_NAMESPACE --name $EVENT_HUB_AUTH_RULE_NAME
 
@@ -98,40 +98,40 @@ Update the `password` field in the `jaas.conf` with the primary connection strin
 For example:
 
     KafkaClient {
-        org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="Endpoint=sb://foobar-eventhub-namespace.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=Nbaz0D42MT7qwerty6D/W51ao42r6EJuxR/zEqwerty=";
+        org.apache.kafka.common.security.plain.PlainLoginModule required username="$ConnectionString" password="<NAMESPACE-CONNECTION-STRING>";
     };
 
 ## Connect to Event Hubs using Kafka CLI
 
-On your local machine, use a new terminal to start a **Kafka Consumer** - set the required variables first
+On your local machine, use a new terminal to start a **Kafka Consumer**. Set `EVENT_HUBS_HOST` to the host name from the namespace **Overview** page. If you prefer the Azure CLI, run `az eventhubs namespace show --resource-group "$AZURE_RESOURCE_GROUP" --name "$EVENT_HUBS_NAMESPACE" --query serviceBusEndpoint -o tsv` in your setup terminal and copy only the host from the returned URL, without the scheme, port, or trailing slash.
 
-    export EVENT_HUBS_NAMESPACE=[to be filled]
+    export EVENT_HUBS_HOST="<NAMESPACE-HOST>"
     export EVENT_HUB_NAME=[to be filled]
     export KAFKA_OPTS="-Djava.security.auth.login.config=jaas.conf"
     export KAFKA_INSTALL_HOME=[to be filled] e.g. /Users/foo/kafka_2.12-2.3.0/
 
 Start consuming
 
-    $KAFKA_INSTALL_HOME/bin/kafka-console-consumer.sh --topic $EVENT_HUB_NAME --bootstrap-server $EVENT_HUBS_NAMESPACE.servicebus.windows.net:9093 --consumer.config client_common.properties
+    $KAFKA_INSTALL_HOME/bin/kafka-console-consumer.sh --topic $EVENT_HUB_NAME --bootstrap-server "${EVENT_HUBS_HOST}:9093" --consumer.config client_common.properties
 
 e.g.
 
-    /Users/foo/kafka_2.12-2.3.0/bin/kafka-console-consumer.sh --topic foobar-topic --bootstrap-server foobar-eventhub-ns.servicebus.windows.net:9093 --consumer.config client_common.properties
+    /Users/foo/kafka_2.12-2.3.0/bin/kafka-console-consumer.sh --topic foobar-topic --bootstrap-server "${EVENT_HUBS_HOST}:9093" --consumer.config client_common.properties
 
 Use another terminal to start a **Kafka Producer** - set the required variables first
 
-    export EVENT_HUBS_NAMESPACE=[to be filled]
+    export EVENT_HUBS_HOST="<NAMESPACE-HOST>"
     export EVENT_HUB_NAME=[to be filled]
     export KAFKA_OPTS="-Djava.security.auth.login.config=jaas.conf"
     export KAFKA_INSTALL_HOME=[to be filled] e.g. /Users/foo/kafka_2.12-2.3.0/
 
 Start the producer
 
-    $KAFKA_INSTALL_HOME/bin/kafka-console-producer.sh --topic $EVENT_HUB_NAME --broker-list $EVENT_HUBS_NAMESPACE.servicebus.windows.net:9093 --producer.config client_common.properties
+    $KAFKA_INSTALL_HOME/bin/kafka-console-producer.sh --topic $EVENT_HUB_NAME --broker-list "${EVENT_HUBS_HOST}:9093" --producer.config client_common.properties
 
 e.g.
 
-    /Users/foo/kafka_2.12-2.3.0/bin/kafka-console-producer.sh --topic foobar-topic --broker-list foobar-eventhub-ns.servicebus.windows.net:9093 --producer.config client_common.properties
+    /Users/foo/kafka_2.12-2.3.0/bin/kafka-console-producer.sh --topic foobar-topic --broker-list "${EVENT_HUBS_HOST}:9093" --producer.config client_common.properties
 
 You will get a prompt and you can start entering values:
 

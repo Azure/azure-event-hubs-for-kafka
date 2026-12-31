@@ -28,6 +28,8 @@ Filebeat supports outputting log data to Kafka over SSL via SASL/PLAIN authentic
 
 ## Filebeat sample configuration
 
+For the Kafka broker, use the host name from the namespace **Overview** page in the Azure portal, followed by `:9093`. Copy the full namespace connection string from **Shared access policies**.
+
 The following Filebeat configuration sample demonstrates correct SASL/PLAIN authentication for EH Kafka.
 
 ```yaml
@@ -41,9 +43,9 @@ output.kafka:
   client_id: filebeat
   version: '1.0.0'
   hosts:
-    - "mynamespace.servicebus.windows.net:9093"
+    - "<NAMESPACE-HOST>:9093"
   username: "$ConnectionString"
-  password: "Endpoint=sb://mynamespace.servicebus.windows.net/;SharedAccessKeyName=XXXXXXXXX;SharedAccessKey=XXXXXXXXXXX"
+  password: "<NAMESPACE-CONNECTION-STRING>"
   ssl.enabled: true
   compression: none
   max_message_bytes: 1000000
