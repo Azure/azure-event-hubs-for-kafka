@@ -83,7 +83,7 @@ The authroization rule name is the value of the `name` attribute (without the qu
 
     export EVENT_HUB_AUTH_RULE_NAME=RootManageSharedAccessKey
     
-And, then make use of the rule name to extract the connection string
+Use the rule name to retrieve the connection string. Copy your own `primaryConnectionString` value verbatim. The sample response below is from a namespace using legacy DNS.
 
     az eventhubs namespace authorization-rule keys list --resource-group $AZURE_RESOURCE_GROUP --namespace-name $EVENT_HUBS_NAMESPACE --name $EVENT_HUB_AUTH_RULE_NAME
 
@@ -122,16 +122,16 @@ Fetch the Sarama Kafka client library
 
 ### Producer
 
-Set environment variables
+Set the environment variables. Use the host name from the namespace **Overview** page for `EVENT_HUBS_HOST`. If you prefer the Azure CLI, run `az eventhubs namespace show --resource-group "$AZURE_RESOURCE_GROUP" --name "$EVENT_HUBS_NAMESPACE" --query serviceBusEndpoint -o tsv` and copy only the host from the returned URL, without the scheme, port, or trailing slash. The example output below shows a legacy host; your host can differ.
 
-    export EVENTHUBS_CONNECTION_STRING=[value of primary connection string obtained in the previous step]
-    export EVENT_HUBS_NAMESPACE=[event hub namespace]
-    export EVENTHUBS_BROKER=$EVENT_HUBS_NAMESPACE.servicebus.windows.net:9093
+    export EVENTHUBS_CONNECTION_STRING="<NAMESPACE-CONNECTION-STRING>"
+    export EVENT_HUBS_HOST="<NAMESPACE-HOST>"
+    export EVENTHUBS_BROKER="${EVENT_HUBS_HOST}:9093"
     export EVENTHUBS_TOPIC=[name of the event hub (topic)]
 
 > for `EVENTHUBS_CONNECTION_STRING` variable, please ensure that you *include* the double-quotes in the value received using the Azure CLI e.g. 
 
-    export EVENTHUBS_CONNECTION_STRING="Endpoint=sb://foobar-eventhub-namespace.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=Nbaz0D42MT7qwerty6D/W51ao42r6EJuxR/zEqwerty="
+    export EVENTHUBS_CONNECTION_STRING="<NAMESPACE-CONNECTION-STRING>"
 
 Start the producer
 
@@ -156,16 +156,16 @@ Once it starts, you should see the logs
 Start the consumer process in a different terminal. Set environment variables
 
 
-    export EVENTHUBS_CONNECTION_STRING=[value of primary connection string obtained in the previous step]
-    export EVENT_HUBS_NAMESPACE=[event hub namespace]
-    export EVENTHUBS_BROKER=$EVENT_HUBS_NAMESPACE.servicebus.windows.net:9093
+    export EVENTHUBS_CONNECTION_STRING="<NAMESPACE-CONNECTION-STRING>"
+    export EVENT_HUBS_HOST="<NAMESPACE-HOST>"
+    export EVENTHUBS_BROKER="${EVENT_HUBS_HOST}:9093"
     export EVENTHUBS_TOPIC=[name of the event hub (topic) - to be filled]
     export EVENTHUBS_CONSUMER_GROUPID=[name of consumer group e.g. testgroup]
 
 
 > for `EVENTHUBS_CONNECTION_STRING` variable, please ensure that you *include* the double-quotes in the value received using the Azure CLI e.g. 
 
-    export EVENTHUBS_CONNECTION_STRING="Endpoint=sb://foobar-eventhub-namespace.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=Nbaz0D42MT7qwerty6D/W51ao42r6EJuxR/zEqwerty="
+    export EVENTHUBS_CONNECTION_STRING="<NAMESPACE-CONNECTION-STRING>"
 
 Start the consumer
 

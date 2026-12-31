@@ -15,14 +15,14 @@
 
 Your kafkacat configuration should include the following properties:
 ```properties
-metadata.broker.list=mynamespace.servicebus.windows.net:9093
+metadata.broker.list=<NAMESPACE-HOST>:9093
 security.protocol=SASL_SSL
 sasl.mechanisms=PLAIN
 sasl.username=$ConnectionString
-sasl.password=Endpoint=sb://mynamespace.servicebus.windows.net/;SharedAccessKeyName=XXXXXX;SharedAccessKey=XXXXXX
+sasl.password=<NAMESPACE-CONNECTION-STRING>
 # Replace
-# - 'metadata.broker.list' with your namespace FQDN (change 'mynamespace' to your namespace name)
-# - 'sasl.password' with your namespace's connection string 
+# - 'metadata.broker.list' with the host name from the namespace Overview page, followed by :9093
+# - 'sasl.password' with the full namespace connection string from Shared access policies
 ```
 
 There are multiple ways to configure kafkacat as demonstrated in the kafkacat repository README [configuration section](https://github.com/edenhill/kafkacat#configuration).  This tutorial assumes the `$KAFKACAT_CONFIG` environment variable has been set to the absolute path of your kafkacat configuration file. Now go ahead and try out kafkacat!
@@ -30,19 +30,19 @@ There are multiple ways to configure kafkacat as demonstrated in the kafkacat re
 The following command lists the topics in your currently referenced namespace:
 
 ```sh
-kafkacat -b mynamespace.servicebus.windows.net:9093 -L
+kafkacat -b "<NAMESPACE-HOST>:9093" -L
 ```
 
 The following command prints all messages from the first available offset to console:
 
 ```sh
-kafkacat -b mynamespace.servicebus.windows.net:9093 -t topic1 -o beginning
+kafkacat -b "<NAMESPACE-HOST>:9093" -t topic1 -o beginning
 ```
 
 The following command uses standard high-level Kafka consumer for balancing and offset commits:
 
 ```sh
-kafkacat -b mynamespace.servicebus.windows.net:9093 -G mygroup topic1 topic2
+kafkacat -b "<NAMESPACE-HOST>:9093" -G mygroup topic1 topic2
 ```
 
 The kafkacat Github repository contains documentation for further commands.
